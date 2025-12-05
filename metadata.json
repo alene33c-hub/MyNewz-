@@ -1,0 +1,9 @@
+{
+  "name": "My Newz - 3D AI News Studio",
+  "description": "A cross-platform fun/creative 3D news studio app with AI-powered scene/anchor/segment generators, lip-sync & voice import, unlimited-appearing media generation via scalable storage, robust autosave & crash recovery, admin controls and analytics, and social sharing/export.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
