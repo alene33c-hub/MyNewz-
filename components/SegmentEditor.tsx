@@ -17,6 +17,7 @@ export const SegmentEditor: React.FC<SegmentEditorProps> = ({ project, onUpdateP
   const [newSegmentMediaUrl, setNewSegmentMediaUrl] = useState<string | null>(null);
   const [editingSegment, setEditingSegment] = useState<Segment | null>(null);
   const [selectedAnchorId, setSelectedAnchorId] = useState<string | null>(null);
+  const [isComedicMode, setIsComedicMode] = useState(false); // New state for comedic mode
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -149,10 +150,20 @@ export const SegmentEditor: React.FC<SegmentEditorProps> = ({ project, onUpdateP
     setLoading(true);
     setError('');
     try {
-      const prompt = `Analyze the following news script for tone, readability, and suggest any improvements. Provide feedback concisely:\n\n${newSegmentScript}`;
+      let systemInstruction = `You are an AI assistant specialized in news script analysis. Analyze the following script for tone, readability, and suggest improvements. Provide feedback concisely, optimized for social media trending formats, tone, length, and engagement structure. Ensure the content is SEO-friendly and platform-safe.`;
+      if (isComedicMode) {
+        systemInstruction += ` Apply Gen Z comedic language patterns when suggesting improvements, including slang, light sarcasm, trending phrasing, and relatable humor, while maintaining professionalism for a news context.`;
+      }
+
+      const prompt = `Analyze this news script: "${newSegmentScript}"`;
+
       const response = await generateContent({
         model: GEMINI_PRO_MODEL,
         contents: prompt,
+        config: {
+          systemInstruction: systemInstruction,
+          temperature: isComedicMode ? 0.9 : 0.7, // Slightly higher temperature for comedic mode
+        },
       });
       alert(`Script Analysis:\n\n${response.text}`);
     } catch (e: any) {
@@ -160,7 +171,7 @@ export const SegmentEditor: React.FC<SegmentEditorProps> = ({ project, onUpdateP
     } finally {
       setLoading(false);
     }
-  }, [newSegmentScript]);
+  }, [newSegmentScript, isComedicMode]); // Added isComedicMode to dependencies
 
   const handleEditImageWithAI = useCallback(async (currentMediaUrl: string | null) => {
     if (!currentMediaUrl) {
@@ -214,7 +225,7 @@ export const SegmentEditor: React.FC<SegmentEditorProps> = ({ project, onUpdateP
         }
         alert("Image successfully edited by AI!");
       } else {
-        setError('AI image editing failed or returned no image.');
+        setError('AI image editing failed or returned no image. Ensure your prompt is descriptive.');
       }
     } catch (e: any) {
       setError(`Failed to edit image with AI: ${e.message}`);
@@ -277,13 +288,32 @@ export const SegmentEditor: React.FC<SegmentEditorProps> = ({ project, onUpdateP
             rows={6}
             className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-blue-500 focus:border-blue-500 resize-y"
           ></textarea>
-          <button
-            onClick={handleAnalyzeScript}
-            disabled={loading || !newSegmentScript.trim()}
-            className="mt-2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105 disabled:opacity-50 flex items-center"
-          >
-            {loading ? <LoadingSpinner /> : 'Analyze Script with AI'}
-          </button>
+          <div className="flex items-center mt-2 justify-between">
+            <label htmlFor="comedicModeToggle" className="flex items-center cursor-pointer">
+              <div className="relative">
+                <input
+                  type="checkbox"
+                  id="comedicModeToggle"
+                  className="sr-only"
+                  checked={isComedicMode}
+                  onChange={() => setIsComedicMode(!isComedicMode)}
+                  disabled={loading}
+                />
+                <div className="block bg-gray-600 w-10 h-6 rounded-full"></div>
+                <div
+                  className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition ${isComedicMode ? 'translate-x-full bg-pink-500' : ''}`}
+                ></div>
+              </div>
+              <span className="ml-3 text-gray-300 text-sm">Comedic Spin</span>
+            </label>
+            <button
+              onClick={handleAnalyzeScript}
+              disabled={loading || !newSegmentScript.trim()}
+              className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105 disabled:opacity-50 flex items-center"
+            >
+              {loading ? <LoadingSpinner /> : 'Analyze Script with AI'}
+            </button>
+          </div>
         </div>
         <div className="md:col-span-2">
           <label htmlFor="segmentMedia" className="block text-sm font-medium text-gray-300 mb-1">Upload Media (Image/Video Thumbnail)</label>

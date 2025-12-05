@@ -15,6 +15,8 @@ import { ImageEditor } from './ImageEditor';
 import { ImageAnalyzer } from './ImageAnalyzer';
 import { AudioTranscriber } from './AudioTranscriber';
 import { MapsSearch } from './MapsSearch';
+import { HelpGuide } from './HelpGuide';
+import { StationBranding } from './StationBranding'; // Import the new StationBranding component
 import { STORAGE_WARNING_MESSAGE } from '../constants';
 
 
@@ -93,6 +95,13 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ onLogout }) => {
             onCreateNewProject={() => alert('New project created!')} // Placeholder
           />
         );
+      case ActivePanel.StationBranding:
+        return (
+          <StationBranding
+            project={currentProject}
+            onUpdateProject={setCurrentProject}
+          />
+        );
       case ActivePanel.Anchors:
         return (
           <AnchorCreator
@@ -121,6 +130,8 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ onLogout }) => {
         return <AudioTranscriber />;
       case ActivePanel.MapsSearch:
         return <MapsSearch />;
+      case ActivePanel.HelpGuide:
+        return <HelpGuide />;
       case ActivePanel.Admin:
         if (user?.isAdmin) {
           return <AdminDashboard setAdminBroadcast={setAdminBroadcast} />;

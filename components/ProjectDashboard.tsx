@@ -21,7 +21,7 @@ export const ProjectDashboard: React.FC<ProjectDashboardProps> = ({
   }, [project, newProjectName, onUpdateProject]);
 
   return (
-    <div className="p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+    <div className="p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700 h-full flex flex-col">
       <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-purple-400 mb-6">
         Project Dashboard
       </h2>
@@ -60,7 +60,7 @@ export const ProjectDashboard: React.FC<ProjectDashboardProps> = ({
         </p>
       </div>
 
-      <div className="mb-8">
+      <div className="flex-1 mb-8 overflow-y-auto pr-2">
         <h3 className="text-2xl font-semibold text-gray-200 mb-4">Segments Overview</h3>
         {project.segments.length === 0 ? (
           <p className="text-gray-400 italic">No segments added yet. Go to the "Segments" tab to create one!</p>
@@ -81,7 +81,7 @@ export const ProjectDashboard: React.FC<ProjectDashboardProps> = ({
         )}
       </div>
 
-      <div className="text-center mt-10">
+      <div className="text-center mt-auto pt-6">
         <button
           onClick={onCreateNewProject}
           className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-75"

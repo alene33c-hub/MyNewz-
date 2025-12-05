@@ -18,6 +18,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ setActivePanel, activePanel })
 
   const navItems = [
     { name: ActivePanel.Project, icon: '📊' },
+    { name: ActivePanel.StationBranding, icon: '📺' }, // Added Station Branding
     { name: ActivePanel.Anchors, icon: '🧑‍🎤' },
     { name: ActivePanel.Segments, icon: '📰' },
     { name: ActivePanel.LiveChat, icon: '🎙️' },
@@ -27,6 +28,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ setActivePanel, activePanel })
     { name: ActivePanel.ImageAnalyze, icon: '🔍' },
     { name: ActivePanel.AudioTranscribe, icon: '📝' },
     { name: ActivePanel.MapsSearch, icon: '🗺️' },
+    { name: ActivePanel.HelpGuide, icon: '📚' },
   ];
 
   return (

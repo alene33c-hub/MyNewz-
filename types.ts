@@ -25,6 +25,27 @@ export interface Segment {
   videoUrl?: string; // URL for the generated segment video
 }
 
+export interface StationLogo {
+  id: string;
+  prompt: string;
+  imageUrl: string;
+  color?: string; // e.g., hex code
+}
+
+export interface StudioBackground {
+  id: string;
+  name: string; // e.g., 'City News', 'Tech Hub'
+  imageUrl: string;
+}
+
+export interface OpeningVideoConfig {
+  id: string;
+  titleCardText: string;
+  announcerVoice: string;
+  musicGenre: string;
+  videoUrl?: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -33,6 +54,9 @@ export interface Project {
   anchors: Anchor[];
   openingVideoUrl?: string;
   autosaveData?: string; // JSON string of current project state
+  stationLogo?: StationLogo;
+  studioBackground?: StudioBackground;
+  openingVideoConfig?: OpeningVideoConfig;
 }
 
 export interface GeminiApiCallConfig {
@@ -63,7 +87,7 @@ export interface GeminiApiCallConfig {
     };
     speechConfig?: {
       voiceConfig?: {
-        prebuiltVoiceConfig?: { voiceName: string };
+        prebuiltVoiceConfig: { voiceName: string };
       };
       multiSpeakerVoiceConfig?: {
         speakerVoiceConfigs: Array<{
@@ -105,4 +129,6 @@ export enum ActivePanel {
   AudioTranscribe = 'AudioTranscribe',
   MapsSearch = 'MapsSearch',
   Admin = 'Admin',
+  HelpGuide = 'HelpGuide',
+  StationBranding = 'StationBranding', // Added new panel for Station Branding
 }

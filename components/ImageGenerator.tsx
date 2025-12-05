@@ -2,7 +2,6 @@ import React, { useState, useCallback } from 'react';
 import { generateContent } from '../services/geminiService';
 import { GEMINI_PRO_IMAGE_MODEL, DEFAULT_ASPECT_RATIOS } from '../constants';
 import { LoadingSpinner } from './LoadingSpinner';
-import { ApiKeySelector } from './ApiKeySelector';
 
 export const ImageGenerator: React.FC = () => {
   const [prompt, setPrompt] = useState('');
@@ -10,7 +9,6 @@ export const ImageGenerator: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [aspectRatio, setAspectRatio] = useState(DEFAULT_ASPECT_RATIOS[0]);
-  const [apiKeyReady, setApiKeyReady] = useState(false);
 
   const handleGenerateImage = useCallback(async () => {
     if (!prompt.trim()) {
@@ -50,22 +48,10 @@ export const ImageGenerator: React.FC = () => {
     } catch (e: any) {
       console.error("Error generating image:", e);
       setError(`Failed to generate image: ${e.message}`);
-      // Special handling for API key issues
-      if (e.message && e.message.includes("Requested entity was not found.")) {
-        setApiKeyReady(false); // Trigger re-selection
-      }
     } finally {
       setLoading(false);
     }
   }, [prompt, aspectRatio]);
-
-  if (!apiKeyReady) {
-    return (
-      <div className="p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700 h-full flex items-center justify-center">
-        <ApiKeySelector onApiKeyReady={() => setApiKeyReady(true)} modelName={GEMINI_PRO_IMAGE_MODEL} />
-      </div>
-    );
-  }
 
   return (
     <div className="p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700 h-full flex flex-col">

@@ -1,8 +1,7 @@
 import React, { useState, useCallback, useRef } from 'react';
 import { generateVideos } from '../services/geminiService';
-import { VEO_FAST_GENERATE_MODEL, DEFAULT_ASPECT_RATIOS } from '../constants';
+import { VEO_FAST_GENERATE_MODEL } from '../constants';
 import { LoadingSpinner } from './LoadingSpinner';
-import { ApiKeySelector } from './ApiKeySelector';
 import { blobToBase64 } from '../services/audioUtils';
 import { ExportModal } from './ExportModal';
 
@@ -14,7 +13,6 @@ export const VideoGenerator: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [aspectRatio, setAspectRatio] = useState<'16:9' | '9:16'>('16:9'); // For video generation
-  const [apiKeyReady, setApiKeyReady] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [showExportModal, setShowExportModal] = useState(false);
@@ -86,22 +84,10 @@ export const VideoGenerator: React.FC = () => {
     } catch (e: any) {
       console.error("Error generating video:", e);
       setError(`Failed to generate video: ${e.message}`);
-       // Special handling for API key issues
-       if (e.message && e.message.includes("Requested entity was not found.")) {
-        setApiKeyReady(false); // Trigger re-selection
-      }
     } finally {
       setLoading(false);
     }
   }, [prompt, imageFile, aspectRatio]);
-
-  if (!apiKeyReady) {
-    return (
-      <div className="p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700 h-full flex items-center justify-center">
-        <ApiKeySelector onApiKeyReady={() => setApiKeyReady(true)} modelName={VEO_FAST_GENERATE_MODEL} />
-      </div>
-    );
-  }
 
   return (
     <div className="p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700 h-full flex flex-col">

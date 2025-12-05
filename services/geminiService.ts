@@ -63,18 +63,7 @@ export async function generateVideos(veoConfig: VeoGenerateVideosConfig): Promis
   const model = veoConfig.model;
 
   try {
-    // Check for API key selection for Veo models
-    if (window.aistudio) {
-      const hasKey = await window.aistudio.hasSelectedApiKey();
-      if (!hasKey) {
-        alert(
-          `Please select a paid API key from a GCP project to use ${model} model. See billing documentation: ${BILLING_DOCS_URL}`,
-        );
-        await window.aistudio.openSelectKey();
-        // Assume key selection was successful and proceed.
-      }
-    }
-
+    // API key is assumed to be ready and valid, no UI selection or checks here.
     const ai = getGenAI(); // Re-initialize to ensure latest API key
     let operation = await ai.models.generateVideos(veoConfig);
 
@@ -98,13 +87,11 @@ export async function generateVideos(veoConfig: VeoGenerateVideosConfig): Promis
       try {
         operation = await ai.operations.getVideosOperation({ operation: operation });
       } catch (pollError: any) {
-        if (pollError.message && pollError.message.includes("Requested entity was not found.")) {
-          console.error("Video generation operation not found, API key might be invalid or session expired. Please re-select your API key.");
-          if (window.aistudio) {
-            await window.aistudio.openSelectKey();
-          }
-        }
-        throw pollError; // Re-throw if it's another error
+        // If an error occurs during polling, it might indicate an issue with the operation itself
+        // or a transient network problem. For now, we assume unlocked API key means
+        // no "Requested entity was not found." due to key issues.
+        console.error("Video generation polling error:", pollError);
+        throw pollError; // Re-throw any other errors
       }
     }
 

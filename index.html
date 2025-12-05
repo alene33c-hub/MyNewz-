@@ -6,6 +6,46 @@
     <title>My Newz - AI News Studio</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+
+      /* New: Glowing animation for the title */
+      @keyframes titleGlow {
+        0%, 100% {
+          text-shadow: 0 0 8px rgba(255, 255, 255, 0.4), 0 0 15px rgba(250, 204, 21, 0.6), 0 0 25px rgba(236, 72, 153, 0.8), 0 0 35px rgba(168, 85, 247, 1);
+        }
+        50% {
+          text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 20px rgba(250, 204, 21, 0.8), 0 0 30px rgba(236, 72, 153, 1), 0 0 40px rgba(168, 85, 247, 1.2);
+        }
+      }
+      .animate-title-glow {
+        animation: titleGlow 3s infinite alternate ease-in-out;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+      }
+      .animate-shake {
+        animation: shake 0.5s ease-in-out;
+      }
+
+      /* Marquee for admin broadcast */
+      @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-marquee {
+        animation: marquee 15s linear infinite; /* Adjust duration as needed */
+      }
+    </style>
 <script type="importmap">
 {
   "imports": {
